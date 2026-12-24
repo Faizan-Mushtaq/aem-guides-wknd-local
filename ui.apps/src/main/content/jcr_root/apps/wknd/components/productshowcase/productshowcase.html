@@ -1,0 +1,21 @@
+<sly data-sly-use.model="com.adobe.aem.guides.wknd.core.models.ProductShowcaseModel"
+     data-sly-use.placeholderTemplate="core/wcm/components/commons/v1/templates.html"
+     data-sly-test.hasContent=${model.categoryProductList}>
+    <style>
+
+    </style>
+    <div class="product-showcase ${model.displayMode @ context='text'}"
+         data-sly-list.item="${model.categoryProductList}">
+        <h2>${item.categoryTitle}</h2>
+        <p>Category: ${item.category}</p>
+        <img class="category-image" data-sly-test="${item.categoryImageRef}" src="${item.categoryImageRef}" alt="${item.category}"/>
+        <ul class="${model.displayMode @ context='text'}-list">
+            <li data-sly-list.product="${item.products}">
+                <img class="product-image" data-sly-test="${product.productImageRef}" src="${product.productImageRef}"
+                     alt="${product.productname}"/>
+                ${product.productname} - Stock: ${product.stock} - Price: ${product.price}
+            </li>
+        </ul>
+    </div>
+</sly>
+<sly data-sly-call="${placeholderTemplate.placeholder @ isEmpty=!hasContent}"></sly>
