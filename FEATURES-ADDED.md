@@ -2,7 +2,7 @@
 
 - Simplified index management
 - Modified the OOTB `cqPageContent` index to work with full-text queries
-
+Updated: Removed from the repo as aem version was not compatible(25/12/2026)
 ```text
 path=/content/wknd/us/en
 type=cq:PageContent
